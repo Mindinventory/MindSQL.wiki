@@ -1,13 +1,13 @@
 Here's a quick start guide for using the Minds SQL Core project:
 
-### Set Up Configuration:
+### 🛠️ Set Up Configuration:
 - Ensure you have the necessary environment variables set up in a **`.env`** file or your environment configuration. These variables include:
     1. **API_KEY:** Your API key for authentication with LLMs like OpenAI, Gemini, LLAMA, etc.
     2. **DB_URL:** The URL or connection string for your database.
     3. **EXAMPLE_PATH:** The path to any example JSON files or data you may want to use for bulk indexing.
 
 
-### Initialize a Class:
+### 🎬 Initialize a Class:
 - To harness the power of MindSQL, begin by creating a Python class that extends three essential components: a database class, a vector store, and an LLm class. A basic MindSQL class could look like this:
 
     ```python
@@ -41,9 +41,9 @@ Here's a quick start guide for using the Minds SQL Core project:
   ```python
   conn = minds.create_connection(url=db_url)
   ```
-With this connection established, you are ready to utilize the functionalities of MindSQL for your project.
+  With this connection established, you are ready to utilize the functionalities of MindSQL for your project.
 
-### Retrieve and Index DDL Statements:
+### 📑 Retrieve and Index DDL Statements:
 - Use the get_all_ddls method to retrieve all DDL (Data Definition Language) statements from the database.
 - Index the retrieved DDL statements into the vector store using the index_ddl method.
 
@@ -54,7 +54,7 @@ With this connection established, you are ready to utilize the functionalities o
         minds.index_ddl(ddls["DDL"][ind])
     ```
 
-### Execute Database Queries:
+### ⚡ Execute Database Queries:
 - Use the `ask_db` method to execute database queries and retrieve results.
 - Provide the question, database connection, and optional parameters like table names or visualization preferences.
 - The `ask_db` method can optionally generate charts based on the query results if the visualize parameter is set to `True`.
@@ -63,7 +63,7 @@ With this connection established, you are ready to utilize the functionalities o
   response = minds.ask_db(question="YOUR-QUESTION", connection=conn, visualize=True, table_names=['TABLE_NAME'])
   ```
 
-### Visualization:
+### 📊 Visualization:
 - Visualize the data using the returned chart object.
 
   ```python
