@@ -5,7 +5,7 @@
 
 To install MindSQL, you can use pip:
 
-```commandline
+```shell
 pip install mindsql
 ```
 
