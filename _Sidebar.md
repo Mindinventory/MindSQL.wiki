@@ -1,3 +1,3 @@
-[🧠 MindSQL](./MindSQL)
+[🧠 MindSQL](./🧠 MindSQL)
 
-[🚀 Quickstart](./Quickstart)
+[🚀 Quickstart](./🚀 Quickstart)
