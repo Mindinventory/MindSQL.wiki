@@ -1,3 +1,3 @@
-[🧠 MindSQL](./:brain:MindSQL)
+[🧠 MindSQL](./🧠-MindSQL)
 
-[🚀 Quickstart](./:rocket:Quickstart)
+[🚀 Quickstart](./🚀-Quickstart)
