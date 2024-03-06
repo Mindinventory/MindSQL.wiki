@@ -51,3 +51,12 @@ Below is an example of the structure of the JSON file (data.json) used for bulk 
 ]
 ```
 In this JSON file, each entry represents a question-SQL pair. The "Question" field contains the user's query, while the "SQLQuery" field contains the corresponding SQL query to retrieve the relevant data.
+
+**⚙️ Parameters:**
+
+* **question** (str): Specifies the question or query to be added to the vectorstore. 
+* **sql** (str): Specifies the corresponding SQL query associated with the provided question.
+* **ddl** (str): Defines a Data Definition Language (DDL) statement to structure database objects.
+* **documentation** (str): Provides additional context or documentation relevant to the system's understanding.
+* **bulk** (bool): Indicates whether to process data in bulk from an external JSON file.
+* **path** (str): Specifies the file path pointing to the JSON file containing bulk data for ingestion.
