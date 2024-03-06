@@ -13,3 +13,10 @@ pip install mindsql
 [💡 Overview: How MindSQL Works?](./🧠-MindSQL)
 
 [🚀 Getting Started With MindSQL](./🚀-Quickstart)
+
+
+**API Docs**
+
+- [📑 Index](./📑-Index)
+
+- [💬 ask_db](./💬-ask_db)
