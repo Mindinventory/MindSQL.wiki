@@ -35,7 +35,7 @@ index(documentation="The salaries of employees are in USD($)")
 
 
 **💽 Bulk Data Addition:**
-To efficiently integrate multiple question-SQL pairs from an external source, use the index method with the bulk=True flag and specify the path to the JSON file (data.json). This allows for quick ingestion and integration of data into the system's knowledge base.
+To efficiently integrate multiple question-SQL pairs from an external source, use the index method with the `bulk=True` flag and specify the path to the JSON file (data.json). This allows for quick ingestion and integration of data into the system's knowledge base.
 
 ```python
 index(bulk=True, path="data.json")
