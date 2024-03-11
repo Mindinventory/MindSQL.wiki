@@ -8,50 +8,40 @@ Here's a quick start guide for using the Minds SQL Core project:
 
 
 ### 🎬 Initialize a Class:
-- To harness the power of MindSQL, begin by creating a Python class that extends three essential components: a database class, a vector store, and an LLm class. A basic MindSQL class could look like this:
-
-    ```python
-
-    from mindsql.databases import DATABASE
-    from mindsql.llms import LLM
-    from mindsql.vectorstores import VECTORSTORE
-
-    load_dotenv()
-
-    api_key = os.getenv('API_KEY')
-    db_url = os.getenv('DB_URL')
-    example_path = os.getenv('EXAMPLE_PATH')
-
-    class MyClass(DATABASE, LLM, VECTORSTORE):
-        def __init__(self, config):
-            DATABASE.__init__(self, config=config)
-            LLM.__init__(self, config=config)
-            VECTORSTORE.__init__(self, config=config)
-
-    ```
-- Once you have created the class you can instantiate it by passing the appropriate configs like this:
-
+- To harness the power of MindSQL, create a MindSQLCore instance by specifying the LLM, vector store, and database components. Here's an example using Google GenAi as the LLM, ChromaDB as the vector store, and Sqlite as the database:
   ```python
-  config = {'api_key': api_key}
 
-  minds = MyClass(config=config)
+  from mindsql.core import MindSQLCore
+  from mindsql.databases import Sqlite
+  from mindsql.llms import GoogleGenAi
+  from mindsql.vectorstores import ChromaDB
+
+  # Add Your Configurations
+  config = {"api_key": "YOUR-API-KEY"}
+
+  # Create MindSQLCore Instance
+  minds = MindSQLCore(
+      llm=GoogleGenAi(config=config),
+      vectorstore=ChromaDB(),
+      database=Sqlite()
+  )
   ```
-- Now, the minds object becomes the primary interface for interacting with the MindSQL package. Let's begin by establishing a connection with our database.
+
+- Now, the `minds` object becomes the primary interface for interacting with the MindSQL package. Let's begin by establishing a connection with our database.
 
   ```python
-  conn = minds.create_connection(url=db_url)
+  # Create a Database Connection Using The Specified URL
+  connection = minds.database.create_connection(url="YOUR_DATABASE_CONNECTION_URL")
   ```
   With this connection established, you are ready to utilize the functionalities of MindSQL for your project.
 
-### 📑 Retrieve and Index DDL Statements:
-- Use the get_all_ddls method to retrieve all DDL (Data Definition Language) statements from the database.
-- Index the retrieved DDL statements into the vector store using the index_ddl method.
+### 📑 Index DDL Statements:
+- Use the `index_all_ddls` method to retrieve and index all Data Definition Language (DDL) statements from the specified database into the vector store.
 
     ```python
-    ddls = minds.get_all_ddls(connection=conn, database='YOUR-DATABASE-NAME')
-    
-    for ind in ddls.index:
-        minds.index_ddl(ddls["DDL"][ind])
+    # Index All Data Definition Language (DDL) Statements in The Specified Database Into The Vectorstore
+    minds.index_all_ddls(connection=connection, db_name='NAME_OF_THE_DB')
+
     ```
 
 ### ⚡ Execute Database Queries:
