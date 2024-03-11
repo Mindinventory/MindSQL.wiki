@@ -48,6 +48,14 @@ Below is an example of the structure of the JSON file (data.json) used for bulk 
     "Question": "What is the average salary?",
     "SQLQuery": "SELECT AVG(salary) FROM employees"
   },
+  {
+    "Question": "Retrieve the latest order for each customer, including customer details and order date.",
+    "SQLQuery": "SELECT Customers.CustomerID, Customers.ContactName, Orders.OrderID, MAX(Orders.OrderDate) AS LatestOrderDate FROM Customers LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID GROUP BY Customers.CustomerID, Customers.ContactName, Orders.OrderID;"
+  },
+  {
+    "Question": "List suppliers who supply both beverages and dairy products.",
+    "SQLQuery": "SELECT DISTINCT Suppliers.SupplierID, Suppliers.SupplierName FROM Suppliers INNER JOIN Products ON Suppliers.SupplierID = Products.SupplierID INNER JOIN Categories ON Products.CategoryID = Categories.CategoryID WHERE Categories.CategoryName IN ('Beverages', 'Dairy Products') GROUP BY Suppliers.SupplierID, Suppliers.SupplierName HAVING COUNT(DISTINCT Categories.CategoryID) = 2;"
+  }
 ]
 ```
 In this JSON file, each entry represents a question-SQL pair. The "Question" field contains the user's query, while the "SQLQuery" field contains the corresponding SQL query to retrieve the relevant data.
