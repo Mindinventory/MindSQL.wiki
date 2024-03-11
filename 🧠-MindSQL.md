@@ -15,16 +15,16 @@ To make the most of MindSQL's capabilities, you'll primarily interact with two k
 
 <br/>
 
-MindSQL consists of three fundamental components, each of which inherits and implements the APIs provided by the MindSQLCore class:
+MindSQL consists of three fundamental components:
 
-**Database Package**:
+**Database Interface**:
 This component is dedicated to managing database-related functionalities.
 
-**Vectorstore Package**:
-The vector store package focuses on storing and organizing the indexed database context, serving as a crucial reference corpus for query generation.
+**Vectorstore Interface**:
+The vectorstore focuses on storing and organizing the indexed database context, serving as a crucial reference corpus for query generation.
 
-**LLMS Package**:
-The LLMS package handles the integration of large language models into the MindSQL framework, enhancing the library's ability to comprehend and generate contextually relevant SQL queries.
+**LLMS Interface**:
+The LLMS interface handles the integration of large language models into the MindSQL framework, enhancing the library's ability to comprehend and generate contextually relevant SQL queries.
 
 <br/>
 
